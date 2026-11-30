@@ -34,6 +34,7 @@ import { SourcesPage } from "./pages/Sources";
 import { ActivityPage } from "./pages/Activity";
 import { ImportModal } from "./modals/ImportModal";
 import { AppSkeleton } from "./components/Skeleton";
+import { Presence } from "./components/Presence";
 import { useIndicator, indicatorStyle } from "./lib/motion";
 
 export function App() {
@@ -53,7 +54,7 @@ export function App() {
   const timer = useRef();
   const navRef = useRef();
   function notice(message, failure = false) {
-    setToast({ message, failure });
+    setToast({ message, failure, id: Date.now() });
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setToast(null), 6000);
   }
@@ -181,7 +182,9 @@ export function App() {
     );
   return (
     <div className="app-shell">
-      {mobile && <div className="mobile-scrim" onClick={() => setMobile(false)} />}
+      <Presence show={mobile}>
+        {mobile && <div className="mobile-scrim" onClick={() => setMobile(false)} />}
+      </Presence>
       <aside className={"sidebar " + (mobile ? "open" : "")}>
         <a className="brand" href="#overview" onClick={() => navigate("overview")}>
           <span className="brand-icon">
@@ -381,36 +384,44 @@ export function App() {
           </footer>
         </main>
       </div>
-      {selected && find(selected) && (
-        <OpportunityDetail opportunity={find(selected)} {...shared} close={() => setSelected(null)} />
-      )}
-      {review && (
-        <ReviewModal
-          approval={state.approvals.find((a) => a.id === review)}
-          {...shared}
-          close={() => setReview(null)}
-        />
-      )}
-      {(importing || verification) && (
-        <ImportModal
-          key={verification?.id || "new"}
-          {...shared}
-          existing={verification}
-          close={() => {
-            setImporting(false);
-            setVerification(null);
-          }}
-        />
-      )}
-      {toast && (
-        <div className={"toast " + (toast.failure ? "failure" : "")} role="status">
-          {toast.failure ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}
-          <span>{toast.message}</span>
-          <button className="icon-button" aria-label="Dismiss notification" onClick={() => setToast(null)}>
-            <X size={16} />
-          </button>
-        </div>
-      )}
+      <Presence show={!!(selected && find(selected))}>
+        {selected && find(selected) && (
+          <OpportunityDetail opportunity={find(selected)} {...shared} close={() => setSelected(null)} />
+        )}
+      </Presence>
+      <Presence show={!!review}>
+        {review && (
+          <ReviewModal
+            approval={state.approvals.find((a) => a.id === review)}
+            {...shared}
+            close={() => setReview(null)}
+          />
+        )}
+      </Presence>
+      <Presence show={!!(importing || verification)}>
+        {(importing || verification) && (
+          <ImportModal
+            key={verification?.id || "new"}
+            {...shared}
+            existing={verification}
+            close={() => {
+              setImporting(false);
+              setVerification(null);
+            }}
+          />
+        )}
+      </Presence>
+      <Presence show={!!toast}>
+        {toast && (
+          <div className={"toast " + (toast.failure ? "failure" : "success")} role="status" key={toast.id}>
+            {toast.failure ? <AlertCircle size={20} /> : <CheckCircle2 size={20} className="toast-check" />}
+            <span>{toast.message}</span>
+            <button className="icon-button" aria-label="Dismiss notification" onClick={() => setToast(null)}>
+              <X size={16} />
+            </button>
+          </div>
+        )}
+      </Presence>
     </div>
   );
 }

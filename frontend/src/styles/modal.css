@@ -386,3 +386,31 @@
 .submission-box > .button {
   font-size: 12px;
 }
+
+/* Dialog enter / exit */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+.modal-backdrop {
+  animation: fade-in var(--dur-2) var(--ease-out);
+}
+.modal {
+  box-shadow: var(--shadow-lg);
+  animation: modal-in var(--dur-3) var(--ease-out);
+}
+.presence[data-state="closing"] > .modal-backdrop {
+  animation: fade-out var(--dur-2) var(--ease-in) forwards;
+  pointer-events: none;
+}
+.presence[data-state="closing"] > .modal-backdrop > .modal {
+  animation: modal-out var(--dur-2) var(--ease-in) forwards;
+}

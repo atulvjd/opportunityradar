@@ -14,6 +14,7 @@ import {
 import { relative } from "../lib/format";
 import { Badge, Button, Heading } from "../components/ui";
 import { Modal } from "../components/Modal";
+import { Presence } from "../components/Presence";
 
 export function SourceHealth({ health, enabled }) {
   if (!enabled) return <div className="source-health paused">Paused</div>;
@@ -164,85 +165,87 @@ export function SourcesPage({ state, act, busy, discover, system }) {
           </p>
         </div>
       </section>
-      {adding && (
-        <Modal title="Add a discovery source" close={() => setAdding(false)}>
-          <form
-            className="modal-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (sources.some((s) => s.id === form.id)) return;
-              setSources([...sources, form]);
-              setAdding(false);
-              setForm({
-                id: "",
-                kind: "rss",
-                url: "",
-                credibility: 0.8,
-                enabled: true,
-                min_interval_hours: 6,
-              });
-            }}
-          >
-            <label className="field">
-              <span>Source ID</span>
-              <input
-                value={form.id}
-                onChange={(e) => setForm({ ...form, id: e.target.value })}
-                pattern="[a-zA-Z0-9_-]+"
-                required
-                placeholder="college-events"
-              />
-              {sources.some((s) => s.id === form.id) && (
-                <small className="urgent">Choose a unique source ID.</small>
-              )}
-            </label>
-            <label className="field">
-              <span>Source format</span>
-              <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
-                <option value="rss">RSS / Atom feed</option>
-                <option value="json">Structured JSON opportunities</option>
-                <option value="remotive">Remotive API</option>
-                <option value="greenhouse">Employer internships (Greenhouse)</option>
-                <option value="devpost">Devpost hackathons</option>
-                <option value="hackerearth">HackerEarth challenges</option>
-              </select>
-            </label>
-            <label className="field">
-              <span>HTTPS feed URL</span>
-              <input
-                type="url"
-                pattern="https://.*"
-                value={form.url}
-                onChange={(e) => setForm({ ...form, url: e.target.value })}
-                required
-                placeholder="https://your-source.org/feed"
-              />
-            </label>
-            <label className="field">
-              <span>Source credibility · {Math.round(form.credibility * 100)}%</span>
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={form.credibility}
-                onChange={(e) => setForm({ ...form, credibility: Number(e.target.value) })}
-              />
-              <small>How much do you trust this organiser or listing?</small>
-            </label>
-            <div className="callout info">
-              <CircleHelp size={17} />
-              <span>
-                Use official feeds and respect each source’s access terms. You’ll still need to save the
-                updated source settings.
-              </span>
-            </div>
-            <Button className="primary full" type="submit" disabled={sources.some((s) => s.id === form.id)}>
-              Add to sources
-            </Button>
-          </form>
-        </Modal>
-      )}
+      <Presence show={adding}>
+        {adding && (
+          <Modal title="Add a discovery source" close={() => setAdding(false)}>
+            <form
+              className="modal-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (sources.some((s) => s.id === form.id)) return;
+                setSources([...sources, form]);
+                setAdding(false);
+                setForm({
+                  id: "",
+                  kind: "rss",
+                  url: "",
+                  credibility: 0.8,
+                  enabled: true,
+                  min_interval_hours: 6,
+                });
+              }}
+            >
+              <label className="field">
+                <span>Source ID</span>
+                <input
+                  value={form.id}
+                  onChange={(e) => setForm({ ...form, id: e.target.value })}
+                  pattern="[a-zA-Z0-9_-]+"
+                  required
+                  placeholder="college-events"
+                />
+                {sources.some((s) => s.id === form.id) && (
+                  <small className="urgent">Choose a unique source ID.</small>
+                )}
+              </label>
+              <label className="field">
+                <span>Source format</span>
+                <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
+                  <option value="rss">RSS / Atom feed</option>
+                  <option value="json">Structured JSON opportunities</option>
+                  <option value="remotive">Remotive API</option>
+                  <option value="greenhouse">Employer internships (Greenhouse)</option>
+                  <option value="devpost">Devpost hackathons</option>
+                  <option value="hackerearth">HackerEarth challenges</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>HTTPS feed URL</span>
+                <input
+                  type="url"
+                  pattern="https://.*"
+                  value={form.url}
+                  onChange={(e) => setForm({ ...form, url: e.target.value })}
+                  required
+                  placeholder="https://your-source.org/feed"
+                />
+              </label>
+              <label className="field">
+                <span>Source credibility · {Math.round(form.credibility * 100)}%</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={form.credibility}
+                  onChange={(e) => setForm({ ...form, credibility: Number(e.target.value) })}
+                />
+                <small>How much do you trust this organiser or listing?</small>
+              </label>
+              <div className="callout info">
+                <CircleHelp size={17} />
+                <span>
+                  Use official feeds and respect each source’s access terms. You’ll still need to save the
+                  updated source settings.
+                </span>
+              </div>
+              <Button className="primary full" type="submit" disabled={sources.some((s) => s.id === form.id)}>
+                Add to sources
+              </Button>
+            </form>
+          </Modal>
+        )}
+      </Presence>
     </>
   );
 }

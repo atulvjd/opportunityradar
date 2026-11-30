@@ -30,3 +30,30 @@
   width: 24px;
   height: 24px;
 }
+
+/* Toast enter / exit; success check draws in once the server has confirmed. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.98);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.98);
+  }
+}
+.toast {
+  animation: toast-in var(--dur-3) var(--ease-out);
+}
+.presence[data-state="closing"] > .toast {
+  animation: toast-out var(--dur-2) var(--ease-in) forwards;
+}
+.toast-check path {
+  stroke-dasharray: 24;
+  animation: check-draw var(--dur-4) var(--ease-out) 120ms backwards;
+}
+.toast.failure > svg:first-child {
+  animation: shake 360ms var(--ease-out) 80ms;
+}

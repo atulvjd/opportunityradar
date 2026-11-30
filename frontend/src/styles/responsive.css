@@ -235,12 +235,15 @@
   .sidebar {
     transform: translateX(-100%);
     width: 225px;
-    transition: transform 0.2s;
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      box-shadow var(--dur-3) var(--ease-out);
     padding-left: 19px;
     padding-right: 19px;
   }
   .sidebar.open {
     transform: translateX(0);
+    box-shadow: var(--shadow-lg);
   }
   .sidebar .brand {
     font-size: 18px;

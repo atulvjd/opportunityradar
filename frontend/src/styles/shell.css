@@ -513,3 +513,11 @@
     left: 50%;
   }
 }
+
+/* Mobile drawer backdrop */
+.mobile-scrim {
+  animation: fade-in var(--dur-2) var(--ease-out);
+}
+.presence[data-state="closing"] > .mobile-scrim {
+  animation: fade-out var(--dur-2) var(--ease-in) forwards;
+}
