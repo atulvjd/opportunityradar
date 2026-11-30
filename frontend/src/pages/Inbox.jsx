@@ -1,11 +1,16 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Bell, ArrowRight, CheckCheck, Clock3, FileText, AlertCircle, Inbox } from "lucide-react";
 import { pretty, relative } from "../lib/format";
 import { Empty, Button, Heading } from "../components/ui";
+import { Tabs } from "../components/Tabs";
+import { stagger, useFlip } from "../lib/motion";
 
 export function Notifications({ state, find, act, setSelected, setReview, busy }) {
   const [unreadOnly, setUnreadOnly] = useState(false);
   const shown = state.notifications.filter((n) => !unreadOnly || !n.read);
+  const list = useRef();
+  // When a row leaves the Unread view, the rows below glide up instead of jumping.
+  useFlip(list, shown.map((n) => n.id).join("|"));
   async function readAll() {
     for (const n of state.notifications.filter((n) => !n.read)) {
       try {
@@ -30,16 +35,17 @@ export function Notifications({ state, find, act, setSelected, setReview, busy }
           Mark all read
         </Button>
       </Heading>
-      <div className="tabs">
-        <button className={!unreadOnly ? "selected" : ""} onClick={() => setUnreadOnly(false)}>
-          All updates <span>{state.notifications.length}</span>
-        </button>
-        <button className={unreadOnly ? "selected" : ""} onClick={() => setUnreadOnly(true)}>
-          Unread <span>{state.notifications.filter((n) => !n.read).length}</span>
-        </button>
-      </div>
-      <div className="panel notification-list">
-        {shown.map((n) => {
+      <Tabs
+        value={unreadOnly}
+        onChange={setUnreadOnly}
+        items={[
+          [false, "All updates", state.notifications.length],
+          [true, "Unread", state.notifications.filter((n) => !n.read).length],
+        ]}
+      />
+      <div className="panel notification-list" ref={list} key={String(unreadOnly)}>
+        {shown.map((n, i) => {
+          const m = stagger(i);
           const o = find(n.details?.opportunity_id);
           const Icon = /fail|attention/i.test(n.title)
             ? AlertCircle
@@ -49,7 +55,12 @@ export function Notifications({ state, find, act, setSelected, setReview, busy }
                 ? FileText
                 : Bell;
           return (
-            <article key={n.id} className={"notification-row " + (!n.read ? "unread" : "")}>
+            <article
+              key={n.id}
+              data-flip={n.id}
+              className={"notification-row " + (!n.read ? "unread " : "") + m.className}
+              style={m.style}
+            >
               <span className="notification-icon">
                 <Icon size={20} />
               </span>
@@ -72,12 +83,12 @@ export function Notifications({ state, find, act, setSelected, setReview, busy }
                 <div className="notification-actions">
                   {n.details?.approval_id && (
                     <button className="text-button" onClick={() => setReview(n.details.approval_id)}>
-                      Review packet <ArrowRight size={13} />
+                      Review packet <ArrowRight size={13} className="nudge" />
                     </button>
                   )}
                   {o && !n.details?.approval_id && (
                     <button className="text-button" onClick={() => setSelected(o.id)}>
-                      View opportunity <ArrowRight size={13} />
+                      View opportunity <ArrowRight size={13} className="nudge" />
                     </button>
                   )}
                   {!n.read && (

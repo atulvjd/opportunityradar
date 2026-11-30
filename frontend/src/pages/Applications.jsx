@@ -3,6 +3,7 @@ import { Compass, Layers3, ArrowUpRight } from "lucide-react";
 import { icons } from "../lib/constants";
 import { formatDate } from "../lib/format";
 import { Status, Empty, Button, Heading } from "../components/ui";
+import { stagger } from "../lib/motion";
 
 export function Applications({ state, find, setReview, setSelected, navigate }) {
   const [filter, setFilter] = useState("all");
@@ -25,7 +26,12 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
       />
       <div className="mini-stats">
         {columns.map(([id, label]) => (
-          <button key={id} onClick={() => setFilter(id)} className={filter === id ? "selected" : ""}>
+          <button
+            key={id}
+            onClick={() => setFilter(id)}
+            className={filter === id ? "selected" : ""}
+            aria-pressed={filter === id}
+          >
             <span>{label}</span>
             <strong>
               {
@@ -34,7 +40,7 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
                 ).length
               }
             </strong>
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} className="card-arrow" />
           </button>
         ))}
       </div>
@@ -62,13 +68,14 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
                   <th />
                 </tr>
               </thead>
-              <tbody>
-                {applications.map((a) => {
+              <tbody key={filter}>
+                {applications.map((a, i) => {
+                  const m = stagger(i);
                   const o = find(a.opportunity_id);
                   const Icon = icons[o?.type] || Compass;
                   const complete = a.checklist.filter((x) => x.done).length;
                   return (
-                    <tr key={a.id}>
+                    <tr key={a.id} className={m.className} style={m.style}>
                       <td>
                         <button className="table-op" onClick={() => setSelected(a.opportunity_id)}>
                           <span className={"type-icon small " + o?.type}>
@@ -96,7 +103,7 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
                       <td>{formatDate(o?.deadline, true)}</td>
                       <td>
                         <Button onClick={() => setReview(a.approval_id)}>
-                          Open <ArrowUpRight size={14} />
+                          Open <ArrowUpRight size={14} className="nudge" />
                         </Button>
                       </td>
                     </tr>

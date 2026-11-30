@@ -74,3 +74,23 @@
   color: #7b715c;
   margin-top: 8px;
 }
+
+/* Read/unread changes ease rather than snap. */
+.notification-row {
+  transition: background var(--dur-3) var(--ease-out);
+}
+.notification-row:hover {
+  background: #fdfcfa;
+}
+.unread-dot {
+  animation: pop-in var(--dur-3) var(--ease-spring) backwards;
+}
+.notification-icon {
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.notification-row.unread .notification-icon {
+  background: #fdf3ec;
+  color: #b8714f;
+}
