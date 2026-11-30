@@ -3,6 +3,18 @@ import { X } from "lucide-react";
 import { lockScroll } from "../lib/motion";
 import { useClosing } from "./Presence";
 
+// Open dialogs, oldest first, with the element each should return focus to.
+const open = [];
+
+/** Where focus goes when a dialog closes: its opener, or the page heading if that has gone. */
+function restoreFocus(target) {
+  if (target?.isConnected && target !== document.body) return target.focus();
+  const heading = document.querySelector(".page-heading h1");
+  if (!heading) return;
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  heading.focus();
+}
+
 export function Modal({ title, children, close, wide = false }) {
   const ref = useRef();
   const closing = useClosing();
@@ -10,7 +22,14 @@ export function Modal({ title, children, close, wide = false }) {
   closingRef.current = closing;
   useEffect(() => {
     const node = ref.current;
-    const previous = document.activeElement;
+    // A dialog opened from another dialog (e.g. detail -> review) returns focus to whatever
+    // opened the first one, since the button that opened it disappears with that dialog.
+    let previous = document.activeElement;
+    const parent = open.at(-1);
+    if (parent && (!previous || previous === document.body || parent.node.contains(previous)))
+      previous = parent.previous;
+    const entry = { node, previous };
+    open.push(entry);
     node?.focus();
     const unlock = lockScroll();
     function keyboard(e) {
@@ -34,12 +53,11 @@ export function Modal({ title, children, close, wide = false }) {
     return () => {
       unlock();
       document.removeEventListener("keydown", keyboard);
+      open.splice(open.indexOf(entry), 1);
       // Restore focus only if it would otherwise be lost, so a dialog that closes
       // after another one opened never steals focus from it.
       const active = document.activeElement;
-      if (!active || active === document.body || node?.contains(active)) {
-        if (previous?.isConnected) previous.focus();
-      }
+      if (!active || active === document.body || node?.contains(active)) restoreFocus(previous);
     };
   }, []);
   return (
