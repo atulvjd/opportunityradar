@@ -196,3 +196,19 @@
 .field textarea:hover:not(:disabled):not(:focus) {
   border-color: #d4d9dd;
 }
+
+/* Form errors arrive with a short shake so a failed submit is noticed. */
+.modal-form .form-error {
+  animation:
+    rise-in var(--dur-2) var(--ease-out) backwards,
+    shake 400ms var(--ease-out) var(--dur-2);
+}
+.checkbox-field {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+.checkbox-field:has(input:checked) {
+  border-color: #c9dcbb;
+  background: #f2f8ec;
+}
