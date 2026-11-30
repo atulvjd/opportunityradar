@@ -414,3 +414,23 @@
 .presence[data-state="closing"] > .modal-backdrop > .modal {
   animation: modal-out var(--dur-2) var(--ease-in) forwards;
 }
+
+/* Score breakdown: bars grow in sequence when the dialog opens. */
+.large-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.large-score small {
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+.score-row i {
+  transform-origin: left center;
+  animation: grow-x 600ms var(--ease-out) backwards;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+.detail-body .callout {
+  animation: rise-in var(--dur-3) var(--ease-out) 200ms backwards;
+}

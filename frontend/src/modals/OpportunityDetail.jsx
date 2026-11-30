@@ -16,6 +16,21 @@ import { icons } from "../lib/constants";
 import { pretty, formatDate, relative } from "../lib/format";
 import { Badge, Button } from "../components/ui";
 import { Modal } from "../components/Modal";
+import { ScoreRing } from "../components/ScoreRing";
+import { useCountUp } from "../lib/motion";
+
+/** Overall score: counts up once when the dialog opens, with a matching ring. */
+function LargeScore({ value }) {
+  const shown = useCountUp(value, 700);
+  return (
+    <div className="large-score">
+      <ScoreRing value={value} size={30} stroke={3} />
+      <span aria-hidden="true">{shown}</span>
+      <span className="visually-hidden">{value}</span>
+      <small>/100</small>
+    </div>
+  );
+}
 
 export function OpportunityDetail({
   opportunity: o,
@@ -126,13 +141,10 @@ export function OpportunityDetail({
           <section>
             <div className="section-heading">
               <h3>Why it’s on your radar</h3>
-              <div className="large-score">
-                {Math.round(ev.score)}
-                <small>/100</small>
-              </div>
+              <LargeScore value={Math.round(ev.score)} />
             </div>
             <div className="score-bars">
-              {Object.entries(ev.breakdown).map(([key, value]) => {
+              {Object.entries(ev.breakdown).map(([key, value], index) => {
                 const max = {
                   skill_and_interest: 30,
                   goal_alignment: 20,
@@ -145,7 +157,7 @@ export function OpportunityDetail({
                   <div className="score-row" key={key}>
                     <span>{pretty(key)}</span>
                     <div>
-                      <i style={{ width: `${(value / max) * 100}%` }} />
+                      <i style={{ width: `${(value / max) * 100}%`, "--i": index }} />
                     </div>
                     <strong>
                       {value}
