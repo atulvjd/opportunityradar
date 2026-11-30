@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, Fragment, useContext, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../lib/motion";
 
 const ClosingContext = createContext(false);
@@ -12,11 +12,16 @@ export function useClosing() {
  * Keeps the last rendered children mounted for `exitMs` after `show` turns
  * false, so CSS can play an exit animation via [data-state="closing"].
  * The closing copy is inert: it cannot be focused, clicked or read.
+ * Reopening during the exit window mounts fresh children, so no state leaks between openings.
+ * exitMs covers the longest exit animation (--dur-2, 220ms) with a small margin.
  */
-export function Presence({ show, children, exitMs = 200 }) {
+export function Presence({ show, children, exitMs = 240 }) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(show);
   const last = useRef(children);
+  const opening = useRef({ shown: show, count: 0 });
+  if (show && !opening.current.shown) opening.current.count++;
+  opening.current.shown = show;
   if (show) last.current = children;
   useEffect(() => {
     if (show) {
@@ -34,7 +39,7 @@ export function Presence({ show, children, exitMs = 200 }) {
   return (
     <ClosingContext.Provider value={!show}>
       <div className="presence" data-state={show ? "open" : "closing"} inert={!show}>
-        {show ? children : last.current}
+        <Fragment key={opening.current.count}>{show ? children : last.current}</Fragment>
       </div>
     </ClosingContext.Provider>
   );
