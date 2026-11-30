@@ -124,3 +124,37 @@
   color: #6d7379;
   margin-top: 9px;
 }
+
+/* Switch: a clearer on state in the existing green, and an eased knob. */
+.switch {
+  background: #cfd6dc;
+  transition: background var(--dur-2) var(--ease-out);
+}
+.switch:hover {
+  background: #c2cad1;
+}
+.switch > i {
+  box-shadow: 0 1px 3px #202b3426;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+.switch.on {
+  background: var(--green);
+}
+.switch.on:hover {
+  background: #3d7063;
+}
+.switch:active > i {
+  width: 18px;
+}
+.switch.on:active > i {
+  transform: translateX(12px);
+}
+.source-card {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.source-card:hover {
+  border-color: #e0e4e7;
+  box-shadow: var(--shadow-sm);
+}

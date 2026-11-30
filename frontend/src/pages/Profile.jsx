@@ -14,6 +14,7 @@ import {
   PencilLine,
 } from "lucide-react";
 import { Button, Heading } from "../components/ui";
+import { useFlash } from "../lib/motion";
 
 export function ProfilePage({ state, system, act, discover, busy }) {
   const [form, setForm] = useState(() => ({
@@ -24,6 +25,7 @@ export function ProfilePage({ state, system, act, discover, busy }) {
     approved_facts: state.profile.profile.approved_facts.join("\n"),
   }));
   const [saving, setSaving] = useState(false);
+  const [saved, flashSaved] = useFlash();
   const set = (k, v) => setForm((s) => ({ ...s, [k]: v }));
   async function submit(e) {
     e.preventDefault();
@@ -43,6 +45,7 @@ export function ProfilePage({ state, system, act, discover, busy }) {
     setSaving(true);
     try {
       await act("profile.update", payload, "Profile saved. Refresh discovery to update your matches.");
+      flashSaved();
     } catch {
     } finally {
       setSaving(false);
@@ -218,7 +221,7 @@ export function ProfilePage({ state, system, act, discover, busy }) {
                     <strong>{label}</strong>
                     <small>{caption}</small>
                   </span>
-                  {form.autonomy === id && <CheckCircle2 size={16} />}
+                  {form.autonomy === id && <CheckCircle2 size={16} className="chosen-check" />}
                 </label>
               ))}
             </div>
@@ -233,7 +236,7 @@ export function ProfilePage({ state, system, act, discover, busy }) {
               <ShieldCheck size={17} />
               <span>At every level, submitting applications and sharing information stay in your hands.</span>
             </div>
-            <Button type="submit" className="primary full" icon={Save} busy={saving}>
+            <Button type="submit" className="primary full" icon={Save} busy={saving} done={saved}>
               Save my profile
             </Button>
             <Button type="button" className="full" icon={Radar} onClick={discover} busy={busy === "discover"}>

@@ -166,3 +166,33 @@
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
+
+/* Autonomy choices ease between states; the chosen check pops in. */
+.autonomy-options > label {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+}
+.autonomy-options > label:hover:not(.chosen) {
+  border-color: #dfe4e8;
+  background: #fcfcfd;
+}
+.autonomy-options > label > svg,
+.autonomy-options strong {
+  transition: color var(--dur-2) var(--ease-out);
+}
+.autonomy-options .chosen-check {
+  animation: pop-in var(--dur-3) var(--ease-spring);
+}
+.field input,
+.field select,
+.field textarea {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.field input:hover:not(:disabled):not(:focus),
+.field select:hover:not(:disabled):not(:focus),
+.field textarea:hover:not(:disabled):not(:focus) {
+  border-color: #d4d9dd;
+}

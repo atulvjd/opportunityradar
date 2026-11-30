@@ -83,3 +83,14 @@
 .activity-panel + .muted-note {
   margin-top: 17px;
 }
+
+/* Details reveal */
+.activity-row summary {
+  transition: color var(--dur-1) var(--ease-out);
+}
+.activity-row summary:hover {
+  color: var(--orange-dark);
+}
+.activity-row details[open] > pre {
+  animation: rise-in var(--dur-3) var(--ease-out);
+}

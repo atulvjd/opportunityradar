@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Activity, Search, CircleDot } from "lucide-react";
 import { pretty, formatDate, relative } from "../lib/format";
 import { Empty, Heading } from "../components/ui";
+import { stagger } from "../lib/motion";
 
 export function ActivityPage({ state }) {
   const [search, setSearch] = useState("");
@@ -25,8 +26,8 @@ export function ActivityPage({ state }) {
         />
       </div>
       <div className="panel activity-panel">
-        {shown.map((a) => (
-          <div className="activity-row" key={a.id}>
+        {shown.map((a, i) => (
+          <div className={"activity-row " + stagger(i).className} style={stagger(i).style} key={a.id}>
             <span className={"activity-marker " + (/fail|invalidat/.test(a.action) ? "warn" : "")}>
               <CircleDot size={16} />
             </span>

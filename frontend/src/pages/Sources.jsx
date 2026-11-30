@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { relative } from "../lib/format";
 import { Badge, Button, Heading } from "../components/ui";
+import { stagger, useFlash } from "../lib/motion";
 import { Modal } from "../components/Modal";
 import { Presence } from "../components/Presence";
 
@@ -51,9 +52,11 @@ export function SourcesPage({ state, act, busy, discover, system }) {
     enabled: true,
     min_interval_hours: 6,
   });
+  const [saved, flashSaved] = useFlash();
   async function save() {
     try {
       await act("sources.update", { sources }, "Sources saved. Your next discovery will use these settings.");
+      flashSaved();
     } catch {}
   }
   return (
@@ -69,7 +72,11 @@ export function SourcesPage({ state, act, busy, discover, system }) {
       </Heading>
       <div className="source-list">
         {sources.map((s, i) => (
-          <section className="panel source-card" key={s.id}>
+          <section
+            className={"panel source-card " + stagger(i).className}
+            style={stagger(i).style}
+            key={s.id}
+          >
             <span className={"source-symbol " + (s.kind === "demo" ? "demo" : "")}>
               <Radio size={23} />
             </span>
@@ -138,7 +145,7 @@ export function SourcesPage({ state, act, busy, discover, system }) {
           <CircleHelp size={16} />
           Keep at least one source enabled. New settings take effect after saving.
         </p>
-        <Button className="primary" icon={Save} busy={busy === "sources.update"} onClick={save}>
+        <Button className="primary" icon={Save} busy={busy === "sources.update"} done={saved} onClick={save}>
           Save source settings
         </Button>
       </div>
