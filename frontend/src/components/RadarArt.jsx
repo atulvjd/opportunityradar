@@ -7,6 +7,7 @@ export function RadarArt() {
       <div className="orbit o2" />
       <div className="orbit o3" />
       <div className="orbit o4" />
+      <div className="radar-sweep" />
       <div className="orbit-line horizontal" />
       <div className="orbit-line vertical" />
       <span className="orbit-dot d1" />

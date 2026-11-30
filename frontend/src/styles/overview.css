@@ -620,3 +620,37 @@
   font-size: 10px;
   text-transform: capitalize;
 }
+
+/* Radar art motion (shared by the sign-in panel and the overview hero).
+   Ambient only: slow sweep, soft pings and floating labels. */
+.radar-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sweep, 260px);
+  height: var(--sweep, 260px);
+  margin: calc(var(--sweep, 260px) / -2) 0 0 calc(var(--sweep, 260px) / -2);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 290deg, #dfab8014 320deg, #dfab8040 360deg);
+  animation: radar-sweep 9s linear infinite;
+}
+.orbit-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 3.6s var(--ease-out) infinite;
+}
+.d2::after {
+  animation-delay: 1.2s;
+}
+.d3::after {
+  animation-delay: 2.4s;
+}
+.orbit-label {
+  animation: float 6s var(--ease-in-out) infinite;
+}
+.label2 {
+  animation-delay: -3s;
+}

@@ -113,11 +113,11 @@
    first few items (see stagger() in lib/motion.js), so the rest render
    immediately without a delay. */
 .enter {
-  animation: rise-in var(--dur-4) var(--ease-out) both;
+  animation: rise-in var(--dur-4) var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * var(--stagger));
 }
 .page-enter {
-  animation: rise-in var(--dur-3) var(--ease-out) both;
+  animation: rise-in var(--dur-3) var(--ease-out) backwards;
 }
 
 /* Exit wrapper rendered by <Presence>. */

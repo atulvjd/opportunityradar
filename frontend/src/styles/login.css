@@ -174,3 +174,81 @@
   flex: none;
   color: #6f7867;
 }
+
+/* Motion and focus polish */
+.login-art .radar-art {
+  opacity: 0.85;
+  --sweep: 340px;
+}
+.password-field {
+  background: #fff;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.password-field > svg {
+  transition: color var(--dur-2) var(--ease-out);
+}
+.password-field:hover {
+  border-color: #d3dade;
+}
+.password-field:focus-within {
+  border-color: #e58a68;
+  box-shadow: var(--focus-ring);
+}
+.password-field:focus-within > svg {
+  color: var(--orange-dark);
+}
+.password-field.has-error {
+  border-color: #df9a86;
+}
+.login-form > .form-error {
+  animation: rise-in var(--dur-2) var(--ease-out) backwards;
+}
+.login-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin-bottom: 26px;
+}
+.mini-radar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #8e6b55;
+  background: #fff8f1;
+  border: 1px solid #f4e3d7;
+  box-shadow:
+    inset 0 0 0 7px #fff8f1,
+    inset 0 0 0 8px #f1dccd;
+}
+.mini-radar > svg {
+  position: relative;
+}
+.mini-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 270deg, #ed714b26 330deg, #ed714b5c 360deg);
+  animation: radar-sweep 6s linear infinite;
+}
+@media (max-width: 760px) {
+  .login-mobile-brand {
+    display: flex;
+  }
+  .login-form .small-orbit {
+    display: none;
+  }
+  .login-form-wrap {
+    align-items: flex-start;
+    padding-top: 34px;
+  }
+}
