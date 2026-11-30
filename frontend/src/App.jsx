@@ -33,6 +33,8 @@ import { ProfilePage } from "./pages/Profile";
 import { SourcesPage } from "./pages/Sources";
 import { ActivityPage } from "./pages/Activity";
 import { ImportModal } from "./modals/ImportModal";
+import { AppSkeleton } from "./components/Skeleton";
+import { useIndicator, indicatorStyle } from "./lib/motion";
 
 export function App() {
   const [auth, setAuth] = useState(null),
@@ -49,6 +51,7 @@ export function App() {
     [importing, setImporting] = useState(false),
     [verification, setVerification] = useState(null);
   const timer = useRef();
+  const navRef = useRef();
   function notice(message, failure = false) {
     setToast({ message, failure });
     clearTimeout(timer.current);
@@ -148,6 +151,7 @@ export function App() {
   const find = (id) => opportunities.find((o) => o.id === id);
   const pending = state?.approvals.filter((a) => a.status === "pending") || [],
     unread = state?.notifications.filter((n) => !n.read).length || 0;
+  const navBox = useIndicator(navRef, "a.active", [page, !!state, pending.length, unread]);
   const shared = {
     state,
     opportunities,
@@ -161,14 +165,9 @@ export function App() {
     setVerification,
     find,
   };
-  if (auth === null && !error)
-    return (
-      <div className="boot">
-        <Radar className="spin" size={34} />
-        <p>Finding your bearings…</p>
-      </div>
-    );
+  if (auth === null && !error) return <AppSkeleton label="Finding your bearings…" />;
   if (auth === false) return <Login onLogin={load} />;
+  if (!state && !error) return <AppSkeleton label="Loading your opportunities…" />;
   if (!state)
     return (
       <div className="boot">
@@ -201,7 +200,8 @@ export function App() {
           <ChevronDown size={15} />
         </div>
         <div className="nav-caption">WORKSPACE</div>
-        <nav aria-label="Main navigation">
+        <nav aria-label="Main navigation" ref={navRef}>
+          <span className="nav-indicator" aria-hidden="true" style={indicatorStyle(navBox)} />
           {nav.map(([id, label, Icon], i) => (
             <React.Fragment key={id}>
               {i === 5 && <div className="nav-caption secondary">PREFERENCES</div>}
@@ -253,6 +253,11 @@ export function App() {
         </div>
       </aside>
       <div className="main-shell">
+        {busy === "discover" && (
+          <div className="discover-progress" role="progressbar" aria-label="Discovering opportunities">
+            <span />
+          </div>
+        )}
         <header className="topbar">
           <div className="breadcrumbs">
             <button
@@ -348,21 +353,23 @@ export function App() {
               <button onClick={() => refresh().catch(() => {})}>Retry</button>
             </div>
           )}
-          {page === "overview" && <Overview {...shared} pending={pending} />}
-          {page === "opportunities" && (
-            <Opportunities {...shared} query={query} setQuery={setQuery} setImporting={setImporting} />
-          )}
-          {page === "applications" && <Applications {...shared} />}
-          {page === "approvals" && <Approvals {...shared} pending={pending} />}
-          {page === "inbox" && <Notifications {...shared} />}
-          {page === "profile" && <ProfilePage {...shared} system={system} />}
-          {page === "sources" && <SourcesPage {...shared} system={system} />}
-          {page === "activity" && <ActivityPage {...shared} />}
-          {!nav.some((n) => n[0] === page) && (
-            <Empty title="This page wandered off." text="Head back to your workspace.">
-              <Button onClick={() => navigate("overview")}>Back to overview</Button>
-            </Empty>
-          )}
+          <div className="page-enter" key={page}>
+            {page === "overview" && <Overview {...shared} pending={pending} />}
+            {page === "opportunities" && (
+              <Opportunities {...shared} query={query} setQuery={setQuery} setImporting={setImporting} />
+            )}
+            {page === "applications" && <Applications {...shared} />}
+            {page === "approvals" && <Approvals {...shared} pending={pending} />}
+            {page === "inbox" && <Notifications {...shared} />}
+            {page === "profile" && <ProfilePage {...shared} system={system} />}
+            {page === "sources" && <SourcesPage {...shared} system={system} />}
+            {page === "activity" && <ActivityPage {...shared} />}
+            {!nav.some((n) => n[0] === page) && (
+              <Empty title="This page wandered off." text="Head back to your workspace.">
+                <Button onClick={() => navigate("overview")}>Back to overview</Button>
+              </Empty>
+            )}
+          </div>
           <footer className="page-footer">
             <span>
               <Radar size={13} /> OpportunityRadar

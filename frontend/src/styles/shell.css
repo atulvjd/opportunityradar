@@ -384,3 +384,132 @@
   display: inline-flex;
   color: #d59c73;
 }
+
+/* Sliding active indicator: one element glides between nav items. */
+.sidebar nav {
+  position: relative;
+}
+.sidebar nav a {
+  position: relative;
+  z-index: 1;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.sidebar nav a.active,
+.sidebar nav a.active:hover {
+  background: transparent;
+}
+.sidebar nav a svg {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.sidebar nav a:hover svg {
+  transform: translateX(1px) scale(1.06);
+}
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 7px;
+  background: #fff1e9;
+  box-shadow: inset 2px 0 0 #ed714b;
+  pointer-events: none;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    height var(--dur-3) var(--ease-out),
+    width var(--dur-3) var(--ease-out);
+}
+.nav-count {
+  animation: pop-in var(--dur-3) var(--ease-spring) backwards;
+}
+
+/* Indeterminate progress while discovery runs (no fake percentages). */
+.discover-progress {
+  position: fixed;
+  top: 0;
+  left: 225px;
+  right: 0;
+  height: 3px;
+  overflow: hidden;
+  z-index: 40;
+  background: #fbe3d7;
+  animation: fade-in var(--dur-2) var(--ease-out);
+}
+.discover-progress > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--orange) 30%, var(--orange-dark) 70%, transparent);
+  transform-origin: left;
+  animation: indeterminate 1.5s var(--ease-in-out) infinite;
+}
+@media (max-width: 760px) {
+  .discover-progress {
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discover-progress > span {
+    transform: none;
+    opacity: 0.7;
+  }
+}
+
+/* Loading skeleton */
+.app-skeleton {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  background: #f7f8fa;
+  animation: fade-in var(--dur-3) var(--ease-out);
+}
+.skeleton-sidebar {
+  background: #fff;
+  border-right: 1px solid #edf0f2;
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.skeleton-main {
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1500px;
+}
+.skeleton-hero {
+  height: 230px;
+  margin-top: 18px;
+  border-radius: var(--radius);
+  background: #f4efe8;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+.skeleton-caption {
+  position: fixed;
+  left: calc(50% + 112px);
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #6f7579;
+}
+@media (max-width: 760px) {
+  .app-skeleton {
+    grid-template-columns: 1fr;
+  }
+  .skeleton-sidebar {
+    display: none;
+  }
+  .skeleton-main {
+    padding: 24px 16px;
+  }
+  .skeleton-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skeleton-caption {
+    left: 50%;
+  }
+}
