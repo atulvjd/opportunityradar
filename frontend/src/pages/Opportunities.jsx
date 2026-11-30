@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Radar, ShieldCheck, Search, Plus, X } from "lucide-react";
 import { pretty } from "../lib/format";
+import { stagger, useFlip } from "../lib/motion";
 import { Empty, Button, Heading } from "../components/ui";
 import { OpportunityCard } from "../components/OpportunityCard";
+import { Tabs } from "../components/Tabs";
 
 export function Opportunities(props) {
   const { state, opportunities, setSelected, query, setQuery, setImporting, discover, busy } = props;
@@ -10,6 +12,12 @@ export function Opportunities(props) {
     [type, setType] = useState("all"),
     [sort, setSort] = useState("match"),
     [sourceFilter, setSourceFilter] = useState("all");
+  const grid = useRef();
+  // Stagger only the first render; afterwards filtering and sorting use FLIP so the two never compete.
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
   let shown = opportunities.filter(
     (o) =>
       (filter === "all" || o.evaluation?.verdict === filter) &&
@@ -23,6 +31,7 @@ export function Opportunities(props) {
         (a.deadline || a.deadline_date ? new Date(a.deadline || a.deadline_date).getTime() : Infinity) -
         (b.deadline || b.deadline_date ? new Date(b.deadline || b.deadline_date).getTime() : Infinity),
     );
+  useFlip(grid, shown.map((o) => o.id).join("|"));
   return (
     <>
       <Heading
@@ -80,21 +89,22 @@ export function Opportunities(props) {
           <option value="deadline">Closing soonest</option>
         </select>
       </div>
-      <div className="tabs">
-        {[
+      <Tabs
+        value={filter}
+        onChange={setFilter}
+        items={[
           ["all", "All opportunities"],
           ["eligible", "Eligible for you"],
           ["needs_information", "Needs information"],
           ["ineligible", "Not eligible"],
-        ].map(([id, label]) => (
-          <button key={id} className={filter === id ? "selected" : ""} onClick={() => setFilter(id)}>
-            {label}
-            <span>{opportunities.filter((o) => id === "all" || o.evaluation?.verdict === id).length}</span>
-          </button>
-        ))}
-      </div>
+        ].map(([id, label]) => [
+          id,
+          label,
+          opportunities.filter((o) => id === "all" || o.evaluation?.verdict === id).length,
+        ])}
+      />
       <div className="results-line">
-        <span>
+        <span aria-live="polite">
           {shown.length} {shown.length === 1 ? "opportunity" : "opportunities"} to explore
         </span>
         <span>
@@ -102,9 +112,14 @@ export function Opportunities(props) {
         </span>
       </div>
       {shown.length ? (
-        <div className="opportunity-grid">
-          {shown.map((o) => (
-            <OpportunityCard key={o.id} opportunity={o} setSelected={setSelected} />
+        <div className="opportunity-grid" ref={grid}>
+          {shown.map((o, i) => (
+            <OpportunityCard
+              key={o.id}
+              opportunity={o}
+              setSelected={setSelected}
+              motion={mounted.current ? undefined : stagger(i)}
+            />
           ))}
         </div>
       ) : (

@@ -193,7 +193,7 @@
   border-color: #d3dade;
 }
 .password-field:focus-within {
-  border-color: #e58a68;
+  border-color: var(--orange-dark);
   box-shadow: var(--focus-ring);
 }
 .password-field:focus-within > svg {

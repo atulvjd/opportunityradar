@@ -183,3 +183,9 @@
     min-width: 0;
   }
 }
+
+/* Card hierarchy: the verdict supports the title rather than competing with it. */
+.op-verdict .badge {
+  font-size: 11px;
+  padding: 4px 7px;
+}

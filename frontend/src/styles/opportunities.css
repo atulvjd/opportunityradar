@@ -92,3 +92,53 @@
   font-size: 17px;
   min-height: 46px;
 }
+
+/* Sliding tab underline (shared by Opportunities, Approvals and Inbox). */
+.tabs {
+  position: relative;
+}
+.tabs > button {
+  transition: color var(--dur-2) var(--ease-out);
+}
+.tabs > button:hover:not(.selected) {
+  color: #4b5258;
+}
+.tabs > button.selected {
+  border-bottom-color: transparent;
+}
+.tabs > button > span {
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #de9870;
+  pointer-events: none;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    width var(--dur-3) var(--ease-out);
+}
+
+/* Search field focus */
+.search-input {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.search-input:focus-within {
+  border-color: var(--orange-dark);
+  box-shadow: var(--focus-ring);
+}
+.filter-panel select {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.filter-panel select:hover {
+  border-color: #d4d9dd;
+}
