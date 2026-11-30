@@ -1,0 +1,59 @@
+.toast {
+  position: fixed;
+  bottom: 23px;
+  left: calc(50% + 80px);
+  transform: translateX(-50%);
+  z-index: 90;
+  max-width: min(620px, calc(100vw - 35px));
+  border: 1px solid #dce6d7;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px #34452e1a;
+  background: #fbfff8;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  color: #69795b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.toast > svg {
+  flex: none;
+}
+.toast.failure {
+  background: #fff8f4;
+  border-color: #efd6c8;
+  color: #916958;
+}
+.toast > .icon-button {
+  margin-left: 8px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Toast enter / exit; success check draws in once the server has confirmed. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.98);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.98);
+  }
+}
+.toast {
+  animation: toast-in var(--dur-3) var(--ease-out);
+}
+.presence[data-state="closing"] > .toast {
+  animation: toast-out var(--dur-2) var(--ease-in) forwards;
+}
+.toast-check path {
+  stroke-dasharray: 24;
+  animation: check-draw var(--dur-4) var(--ease-out) 120ms backwards;
+}
+.toast.failure > svg:first-child {
+  animation: shake 360ms var(--ease-out) 80ms;
+}

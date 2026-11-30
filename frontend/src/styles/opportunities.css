@@ -1,0 +1,144 @@
+/* Opportunities, tables, reviews */
+.filter-panel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 5px 0 24px;
+}
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e3e7ea;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #6d7479;
+  flex: 1;
+  min-width: 0;
+}
+.search-input input {
+  border: 0;
+  outline: none !important;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  padding: 13px 0;
+  font-size: 13px;
+}
+.search-input button {
+  padding: 3px;
+  color: #6d7479;
+}
+.filter-panel select {
+  font-size: 12px;
+  padding: 12px;
+  background: #fff;
+  color: #69747b;
+  max-width: 180px;
+}
+.tabs {
+  display: flex;
+  gap: 27px;
+  border-bottom: 1px solid #e3e7ea;
+  margin-bottom: 23px;
+  overflow-x: auto;
+}
+.tabs > button {
+  font-size: 13px;
+  color: #6a7277;
+  padding: 0 0 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.tabs > button > span {
+  font-size: 11px;
+  border-radius: 4px;
+  background: #edf0f2;
+  color: #666c71;
+  padding: 2px 5px;
+}
+.tabs > button.selected {
+  color: #af5830;
+  border-bottom-color: #de9870;
+  font-weight: 600;
+}
+.tabs > button.selected > span {
+  background: #f8eadd;
+  color: #7f6449;
+}
+.results-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #666c71;
+  margin-bottom: 17px;
+  gap: 12px;
+}
+.results-line > span:last-child {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+.opportunity-grid .opportunity-card h3 {
+  font-size: 17px;
+  min-height: 46px;
+}
+
+/* Sliding tab underline (shared by Opportunities, Approvals and Inbox). */
+.tabs {
+  position: relative;
+}
+.tabs > button {
+  transition: color var(--dur-2) var(--ease-out);
+}
+.tabs > button:hover:not(.selected) {
+  color: #4b5258;
+}
+.tabs > button.selected {
+  border-bottom-color: transparent;
+}
+.tabs > button > span {
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--orange-dark);
+  pointer-events: none;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    width var(--dur-3) var(--ease-out);
+}
+
+/* Search field focus */
+.search-input {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.search-input:focus-within {
+  border-color: var(--orange-dark);
+  box-shadow: var(--focus-ring);
+}
+.filter-panel select {
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+.filter-panel select:hover {
+  border-color: #d4d9dd;
+}

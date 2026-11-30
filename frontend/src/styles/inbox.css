@@ -1,0 +1,96 @@
+/* Inbox, sources, activity */
+.notification-list {
+  overflow: hidden;
+}
+.notification-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 23px;
+  border-bottom: 1px solid #edf0f3;
+  position: relative;
+}
+.notification-row:last-child {
+  border-bottom: 0;
+}
+.notification-row.unread {
+  background: #fffdfa;
+}
+.notification-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 39px;
+  border: 1px solid #eeebe3;
+  background: #faf8f3;
+  color: #7f7461;
+  border-radius: 9px;
+}
+.notification-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.notification-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.notification-title strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #65747d;
+}
+.unread-dot {
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: #dc9d75;
+}
+.notification-row p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #6a737a;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.notification-actions {
+  display: flex;
+  gap: 17px;
+  margin-top: 9px;
+}
+.notification-actions .text-button {
+  font-size: 11px;
+  color: #8c6c52;
+}
+.notification-row time {
+  font-size: 10px;
+  color: #666c71;
+  white-space: nowrap;
+  line-height: 2;
+}
+.notification-missing {
+  font-size: 11px;
+  color: #7b715c;
+  margin-top: 8px;
+}
+
+/* Read/unread changes ease rather than snap. */
+.notification-row {
+  transition: background var(--dur-3) var(--ease-out);
+}
+.notification-row:hover {
+  background: #fdfcfa;
+}
+.unread-dot {
+  animation: pop-in var(--dur-3) var(--ease-spring) backwards;
+}
+.notification-icon {
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.notification-row.unread .notification-icon {
+  background: #fdf3ec;
+  color: #b8714f;
+}
