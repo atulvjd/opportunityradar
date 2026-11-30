@@ -2,18 +2,29 @@ import { Compass, ArrowUpRight, Clock3 } from "lucide-react";
 import { icons } from "../lib/constants";
 import { formatDate, daysLeft } from "../lib/format";
 import { Status } from "./ui";
+import { ScoreRing } from "./ScoreRing";
 
-export function OpportunityCard({ opportunity: o, setSelected, compact = false }) {
+export function OpportunityCard({ opportunity: o, setSelected, compact = false, motion }) {
   const Icon = icons[o.type] || Compass,
     days = daysLeft(o.deadline);
+  const eligible = !o.profile_setup_required && o.evaluation?.verdict === "eligible";
   return (
-    <button className={"opportunity-card " + (compact ? "compact" : "")} onClick={() => setSelected(o.id)}>
+    <button
+      className={"opportunity-card " + (compact ? "compact " : "") + (motion?.className || "")}
+      style={motion?.style}
+      data-flip={o.id}
+      onClick={() => setSelected(o.id)}
+    >
       <div className="op-card-top">
         <div className={"type-icon " + o.type}>
           <Icon size={21} />
         </div>
-        <div className="match-score">
-          <span className="score-dot" />
+        <div className={"match-score" + (eligible ? " with-ring" : "")}>
+          {eligible ? (
+            <ScoreRing value={o.evaluation.score} size={15} stroke={2.4} />
+          ) : (
+            <span className="score-dot" />
+          )}
           {o.profile_setup_required
             ? "Profile needed"
             : o.evaluation?.verdict === "eligible"
@@ -47,7 +58,7 @@ export function OpportunityCard({ opportunity: o, setSelected, compact = false }
               ? "Deadline passed"
               : `${days} days left`}
         </span>
-        <ArrowUpRight size={17} />
+        <ArrowUpRight size={17} className="card-arrow" />
       </div>
       {!compact && o.evaluation && (
         <div className="op-verdict">

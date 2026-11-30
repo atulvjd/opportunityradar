@@ -16,6 +16,18 @@ import { pretty, relative, daysLeft } from "../lib/format";
 import { Badge, Empty, Button, Heading } from "../components/ui";
 import { RadarArt } from "../components/RadarArt";
 import { OpportunityCard } from "../components/OpportunityCard";
+import { stagger, useCountUp } from "../lib/motion";
+
+/** Counts up once when the overview is opened; later data refreshes update it directly. */
+function StatValue({ value }) {
+  const shown = useCountUp(value);
+  return (
+    <strong>
+      <span aria-hidden="true">{shown.toString().padStart(2, "0")}</span>
+      <span className="visually-hidden">{value}</span>
+    </strong>
+  );
+}
 
 export function Overview({
   state,
@@ -99,18 +111,21 @@ export function Overview({
             "Applications getting ready",
             "blue",
           ],
-        ].map(([Icon, label, count, caption, tone]) => (
-          <div className="stat-card" key={label}>
-            <div className="stat-top">
-              <span>{label}</span>
-              <span className={"stat-icon " + tone}>
-                <Icon size={17} />
-              </span>
+        ].map(([Icon, label, count, caption, tone], i) => {
+          const m = stagger(i + 1);
+          return (
+            <div className={"stat-card " + m.className} style={m.style} key={label}>
+              <div className="stat-top">
+                <span>{label}</span>
+                <span className={"stat-icon " + tone}>
+                  <Icon size={17} />
+                </span>
+              </div>
+              <StatValue value={count} />
+              <p>{caption}</p>
             </div>
-            <strong>{count.toString().padStart(2, "0")}</strong>
-            <p>{caption}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <div className="overview-columns">
         <div className="overview-left">
@@ -134,8 +149,14 @@ export function Overview({
               </button>
             </div>
             <div className="recommendation-grid">
-              {picks.slice(0, 2).map((o) => (
-                <OpportunityCard key={o.id} opportunity={o} setSelected={setSelected} compact />
+              {picks.slice(0, 2).map((o, i) => (
+                <OpportunityCard
+                  key={o.id}
+                  opportunity={o}
+                  setSelected={setSelected}
+                  compact
+                  motion={stagger(i + 5)}
+                />
               ))}
               {picks.length === 0 && (
                 <Empty
@@ -153,10 +174,16 @@ export function Overview({
               </div>
               <ShieldCheck size={20} className="soft-orange" />
             </div>
-            {pending.slice(0, 2).map((a) => {
+            {pending.slice(0, 2).map((a, i) => {
               const o = opportunities.find((o) => o.id === a.opportunity_id);
+              const m = stagger(i + 6);
               return (
-                <button className="next-step-row" key={a.id} onClick={() => setReview(a.id)}>
+                <button
+                  className={"next-step-row " + m.className}
+                  style={m.style}
+                  key={a.id}
+                  onClick={() => setReview(a.id)}
+                >
                   <span className="next-step-icon">
                     <FileText size={18} />
                   </span>
@@ -191,8 +218,13 @@ export function Overview({
                 </div>
               ))}
             </div>
-            {upcoming.slice(0, 3).map((o) => (
-              <button className="deadline-row" key={o.id} onClick={() => setSelected(o.id)}>
+            {upcoming.slice(0, 3).map((o, i) => (
+              <button
+                className={"deadline-row " + stagger(i + 5).className}
+                style={stagger(i + 5).style}
+                key={o.id}
+                onClick={() => setSelected(o.id)}
+              >
                 <span className="deadline-date">
                   <strong>{new Date(o.deadline).getDate()}</strong>
                   <small>{new Date(o.deadline).toLocaleDateString("en-IN", { month: "short" })}</small>

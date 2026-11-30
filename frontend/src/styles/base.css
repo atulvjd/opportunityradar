@@ -363,3 +363,11 @@ ul {
   margin-left: auto;
   text-decoration: underline;
 }
+
+/* Empty states: a gentle entrance and a slow drift on the icon. */
+.empty {
+  animation: rise-in var(--dur-4) var(--ease-out) backwards;
+}
+.empty-icon {
+  animation: drift 5s var(--ease-in-out) infinite;
+}
