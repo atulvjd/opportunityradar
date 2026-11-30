@@ -156,3 +156,7 @@ tbody tr:hover {
 .text-button:hover .nudge {
   transform: translateX(3px);
 }
+/* Contain absolutely positioned children (e.g. screen-reader-only header text) in the scroll area. */
+.table-scroll {
+  position: relative;
+}

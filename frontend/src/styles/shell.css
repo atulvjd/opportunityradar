@@ -521,3 +521,17 @@
 .presence[data-state="closing"] > .mobile-scrim {
   animation: fade-out var(--dur-2) var(--ease-in) forwards;
 }
+
+/* Reflow at 320px: the breadcrumb gives way (truncating the page name) before the actions do. */
+.breadcrumbs {
+  min-width: 0;
+}
+.breadcrumbs strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar-right {
+  flex: none;
+}
