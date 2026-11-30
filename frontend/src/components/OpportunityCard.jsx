@@ -1,10 +1,14 @@
+import { useState } from "react";
 import { Compass, ArrowUpRight, Clock3 } from "lucide-react";
 import { icons } from "../lib/constants";
 import { formatDate, daysLeft } from "../lib/format";
 import { Status } from "./ui";
 import { ScoreRing } from "./ScoreRing";
 
-export function OpportunityCard({ opportunity: o, setSelected, compact = false, motion }) {
+export function OpportunityCard({ opportunity: o, setSelected, compact = false, motion: given }) {
+  // Keep the entrance from the first render: a parent may re-render before paint and drop it.
+  const [initial] = useState(given);
+  const motion = given || initial;
   const Icon = icons[o.type] || Compass,
     days = daysLeft(o.deadline);
   const eligible = !o.profile_setup_required && o.evaluation?.verdict === "eligible";

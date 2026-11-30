@@ -87,6 +87,7 @@ export function indicatorStyle(box) {
  */
 export function useFlip(ref, signature, { limit = 40 } = {}) {
   const previous = useRef(new Map());
+  const container = useRef(null);
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
@@ -94,7 +95,11 @@ export function useFlip(ref, signature, { limit = 40 } = {}) {
     const next = new Map(items.map((el) => [el.dataset.flip, { x: el.offsetLeft, y: el.offsetTop }]));
     const before = previous.current;
     previous.current = next;
-    if (!before.size || prefersReducedMotion()) return;
+    // A new container (e.g. a list re-keyed by tab) plays its own entrance; positions from the
+    // old container would only fight it.
+    const same = container.current === root;
+    container.current = root;
+    if (!same || !before.size || prefersReducedMotion()) return;
     items.slice(0, limit).forEach((el) => {
       const from = before.get(el.dataset.flip);
       const to = next.get(el.dataset.flip);

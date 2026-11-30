@@ -95,7 +95,11 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
                       <td>
                         <div className="check-progress">
                           <div>
-                            <i style={{ width: `${(complete / a.checklist.length) * 100}%` }} />
+                            <i
+                              style={{
+                                width: `${a.checklist.length ? (complete / a.checklist.length) * 100 : 0}%`,
+                              }}
+                            />
                           </div>
                           <span>
                             {complete}/{a.checklist.length}

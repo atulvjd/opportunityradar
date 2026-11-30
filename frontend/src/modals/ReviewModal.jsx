@@ -72,8 +72,10 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
       try {
         await act("application.checklist", { opportunity_id: app.id, index, done });
       } catch (e) {
-        // Roll back; act() has already shown the server's error message.
+        // Roll back; act() has already shown the server's error message. The tint clears on a
+        // timer, since animationend never fires under reduced motion.
         setFailed(index);
+        setTimeout(() => setFailed((current) => (current === index ? null : current)), 1600);
         throw e;
       } finally {
         setTicks({});
@@ -121,7 +123,9 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
           </div>
           <div className="check-meter" aria-hidden="true">
             <i
-              style={{ transform: `scaleX(${checklist.filter((c) => c.done).length / checklist.length})` }}
+              style={{
+                transform: `scaleX(${checklist.length ? checklist.filter((c) => c.done).length / checklist.length : 0})`,
+              }}
             />
           </div>
           <div className="checklist">
@@ -134,7 +138,6 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
                   (failed === index ? " failed" : "")
                 }
                 aria-busy={item.saving || undefined}
-                onAnimationEnd={(e) => e.animationName === "shake" && setFailed(null)}
               >
                 <input
                   type="checkbox"
