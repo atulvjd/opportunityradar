@@ -46,7 +46,7 @@
 }
 .tabs > button {
   font-size: 13px;
-  color: #6e767b;
+  color: #6a7277;
   padding: 0 0 14px;
   display: flex;
   gap: 8px;
@@ -58,23 +58,23 @@
   font-size: 11px;
   border-radius: 4px;
   background: #edf0f2;
-  color: #6f757a;
+  color: #666c71;
   padding: 2px 5px;
 }
 .tabs > button.selected {
-  color: #d17e58;
+  color: #af5830;
   border-bottom-color: #de9870;
   font-weight: 600;
 }
 .tabs > button.selected > span {
   background: #f8eadd;
-  color: #8a6d4f;
+  color: #7f6449;
 }
 .results-line {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #6f757a;
+  color: #666c71;
   margin-bottom: 17px;
   gap: 12px;
 }
@@ -117,7 +117,7 @@
   bottom: 0;
   height: 2px;
   border-radius: 2px 2px 0 0;
-  background: #de9870;
+  background: var(--orange-dark);
   pointer-events: none;
   transition:
     transform var(--dur-3) var(--ease-out),

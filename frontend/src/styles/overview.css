@@ -232,7 +232,7 @@
 }
 .stat-card p {
   font-size: 10px;
-  color: #6f7479;
+  color: #696e72;
 }
 .overview-columns {
   display: grid;
@@ -324,7 +324,7 @@
   align-items: center;
   gap: 5px;
   background: #eef5ec;
-  color: #637b58;
+  color: #5d7453;
   border: 1px solid #e8f0e4;
   border-radius: 4px;
   padding: 5px 6px;
@@ -445,7 +445,7 @@
 }
 .next-step-row small {
   font-size: 11px;
-  color: #6f7579;
+  color: #6b7175;
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -535,14 +535,14 @@
 }
 .deadline-date strong {
   font-size: 14px;
-  color: #81725a;
+  color: #7e6f58;
   font-weight: 600;
 }
 .deadline-date small {
   font-size: 8px;
   text-transform: uppercase;
   margin-top: 2px;
-  color: #80725f;
+  color: #7d6f5d;
 }
 .deadline-row > span:nth-child(2) {
   min-width: 0;
@@ -597,23 +597,23 @@
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.4px;
-  color: #69765e;
+  color: #65725b;
 }
 .control-card p {
   font-size: 12px;
   line-height: 1.95;
-  color: #6e7665;
+  color: #686f5f;
   margin: 10px 0 13px;
 }
 .control-card .text-button {
   font-size: 11px;
-  color: #6f7961;
+  color: #67715a;
 }
 .control-bottom {
   border-top: 1px solid #e2e8dc;
   margin-top: 20px;
   padding-top: 13px;
-  color: #707763;
+  color: #69705d;
   display: flex;
   gap: 7px;
   align-items: center;

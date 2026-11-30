@@ -10,7 +10,7 @@
   font-synthesis: none;
   font-size: 16px;
   --ink: #253039;
-  --muted: #858b91;
+  --muted: #6e747a;
   --line: #e9ebed;
   --orange: #ed714b;
   --orange-dark: #d65932;
@@ -85,7 +85,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #ef9b7c;
+  outline: 3px solid var(--orange-dark);
   outline-offset: 3px;
 }
 button {
@@ -154,7 +154,7 @@ ul {
   color: var(--muted) !important;
 }
 .urgent {
-  color: #d16c43 !important;
+  color: #bb562e !important;
 }
 .button {
   display: inline-flex;
@@ -251,19 +251,19 @@ ul {
 }
 .badge.neutral {
   background: #f0f2f4;
-  color: #6c757b;
+  color: #656d73;
 }
 .badge.green {
   background: #ecf6ef;
-  color: #508273;
+  color: #497769;
 }
 .badge.amber {
   background: #fff4df;
-  color: #a67f37;
+  color: #89692d;
 }
 .badge.red {
   background: #fff0ec;
-  color: #a5645b;
+  color: #9a5d54;
 }
 .badge.lavender {
   background: #f2effc;
@@ -336,7 +336,7 @@ ul {
 }
 .muted-note {
   font-size: 13px;
-  color: #6f7579;
+  color: #6b7175;
   line-height: 1.8;
 }
 .all-clear {

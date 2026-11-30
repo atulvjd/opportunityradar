@@ -143,7 +143,7 @@
 }
 .score-row > span {
   text-transform: capitalize;
-  color: #6d767e;
+  color: #6b737b;
   font-size: 12px;
   flex: 0 0 145px;
 }
@@ -165,11 +165,11 @@
   min-width: 43px;
   text-align: right;
   font-weight: 500;
-  color: #6d7967;
+  color: #6b7665;
 }
 .score-row small {
   font-size: 10px;
-  color: #727770;
+  color: #6f746e;
 }
 .callout {
   display: flex;
@@ -181,7 +181,7 @@
   border-radius: 8px;
   font-size: 13px;
   line-height: 1.8;
-  color: #6b7781;
+  color: #66727b;
   margin-top: 16px;
 }
 .callout > svg {
@@ -325,7 +325,7 @@
 }
 .draft-editor:disabled {
   background: #fafbfc;
-  color: #6e767b;
+  color: #6a7277;
 }
 .draft-tools {
   display: flex;
@@ -356,7 +356,7 @@
   border: 1px solid #e7eadf;
   background: #f8faf4;
   border-radius: 8px;
-  color: #6d7962;
+  color: #69755f;
   font-size: 13px;
   line-height: 1.8;
 }
@@ -475,7 +475,7 @@
 }
 .checklist > label.failed {
   background: #fff4f1;
-  color: #a5645b;
+  color: #9a5d54;
   animation: shake 400ms var(--ease-out);
 }
 @keyframes saving-pulse {

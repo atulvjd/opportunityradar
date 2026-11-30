@@ -65,7 +65,9 @@ export function Applications({ state, find, setReview, setSelected, navigate }) 
                   <th>Status</th>
                   <th>Checklist</th>
                   <th>Deadline</th>
-                  <th />
+                  <th>
+                    <span className="visually-hidden">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody key={filter}>

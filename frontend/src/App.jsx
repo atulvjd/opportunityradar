@@ -185,7 +185,7 @@ export function App() {
       <Presence show={mobile}>
         {mobile && <div className="mobile-scrim" onClick={() => setMobile(false)} />}
       </Presence>
-      <aside className={"sidebar " + (mobile ? "open" : "")}>
+      <aside className={"sidebar " + (mobile ? "open" : "")} aria-label="Workspace">
         <a className="brand" href="#overview" onClick={() => navigate("overview")}>
           <span className="brand-icon">
             <Radar size={24} />

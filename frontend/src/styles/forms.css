@@ -54,7 +54,7 @@
 }
 .checkbox-field small {
   display: block;
-  color: #6e7665;
+  color: #686f5f;
   font-size: 11px;
   margin-top: 7px;
 }
@@ -91,7 +91,7 @@
   height: 1px;
 }
 .autonomy-options > label:focus-within {
-  outline: 2px solid #e69c7b;
+  outline: 2px solid var(--orange-dark);
   outline-offset: 2px;
 }
 .autonomy-options > label > svg {
@@ -121,7 +121,7 @@
   color: #d9a281;
 }
 .autonomy-options .chosen strong {
-  color: #bd8a68;
+  color: #9a6643;
 }
 .profile-side .button {
   margin-top: 12px;
@@ -134,7 +134,7 @@
   gap: 10px;
   align-items: flex-start;
   padding: 22px 12px;
-  color: #6f756f;
+  color: #6d726d;
 }
 .profile-note > svg {
   flex: none;

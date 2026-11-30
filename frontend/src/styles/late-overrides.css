@@ -62,7 +62,7 @@
   flex-wrap: wrap;
 }
 .live-banner > span > span {
-  color: #6c7964;
+  color: #66725e;
   font-size: 10px;
 }
 .live-banner > button {
@@ -118,7 +118,7 @@
   color: #ad6654;
 }
 .source-health.paused {
-  color: #818a91;
+  color: #6d767d;
 }
 .source-evidence {
   background: #fafbf9;
@@ -131,7 +131,7 @@
   align-items: flex-start;
   gap: 6px;
   font-size: 11px;
-  color: #6c7868;
+  color: #6a7566;
   line-height: 1.9;
   margin: 7px 0;
 }
