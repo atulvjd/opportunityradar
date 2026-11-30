@@ -1,0 +1,168 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.field > span {
+  font-size: 13px;
+  color: #67757d;
+  font-weight: 500;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font-size: 13px;
+  color: #68747d;
+}
+.field small {
+  font-size: 11px;
+  color: #6c7379;
+  line-height: 1.7;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 22px;
+}
+.span-two {
+  grid-column: 1/-1;
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.form-panel {
+  padding: 25px;
+}
+.form-panel .section-heading {
+  margin-bottom: 27px;
+}
+.form-panel .section-heading p {
+  line-height: 1.9;
+}
+.checkbox-field {
+  margin-top: 20px;
+}
+.checkbox-field small {
+  display: block;
+  color: #6e7665;
+  font-size: 11px;
+  margin-top: 7px;
+}
+.profile-side {
+  position: sticky;
+  top: 20px;
+}
+.profile-side .form-panel {
+  padding: 22px;
+}
+.profile-side .section-heading {
+  margin-bottom: 13px;
+}
+.autonomy-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 20px 0 25px;
+}
+.autonomy-options > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 12px;
+  border: 1px solid #e8edf0;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+}
+.autonomy-options > label > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.autonomy-options > label:focus-within {
+  outline: 2px solid #e69c7b;
+  outline-offset: 2px;
+}
+.autonomy-options > label > svg {
+  color: #6d7378;
+  flex: none;
+}
+.autonomy-options > label > span {
+  flex: 1;
+}
+.autonomy-options strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6d767d;
+}
+.autonomy-options small {
+  font-size: 11px;
+  line-height: 1.8;
+  display: block;
+  color: #6e7479;
+  margin-top: 5px;
+}
+.autonomy-options .chosen {
+  border-color: #e8bda5;
+  background: #fffaf5;
+}
+.autonomy-options .chosen > svg {
+  color: #d9a281;
+}
+.autonomy-options .chosen strong {
+  color: #bd8a68;
+}
+.profile-side .button {
+  margin-top: 12px;
+}
+.profile-side .callout {
+  font-size: 12px;
+}
+.profile-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 22px 12px;
+  color: #6f756f;
+}
+.profile-note > svg {
+  flex: none;
+}
+.profile-note p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.modal-form {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.modal-form .callout {
+  margin-top: 0;
+}
+.json-editor {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px !important;
+}
+.form-error {
+  color: #9e6456;
+  font-size: 13px;
+  background: #fff3ee;
+  border: 1px solid #f1dcd1;
+  padding: 11px 13px;
+  border-radius: 7px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}

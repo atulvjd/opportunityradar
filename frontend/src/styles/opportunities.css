@@ -1,0 +1,94 @@
+/* Opportunities, tables, reviews */
+.filter-panel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 5px 0 24px;
+}
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e3e7ea;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #6d7479;
+  flex: 1;
+  min-width: 0;
+}
+.search-input input {
+  border: 0;
+  outline: none !important;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  padding: 13px 0;
+  font-size: 13px;
+}
+.search-input button {
+  padding: 3px;
+  color: #6d7479;
+}
+.filter-panel select {
+  font-size: 12px;
+  padding: 12px;
+  background: #fff;
+  color: #69747b;
+  max-width: 180px;
+}
+.tabs {
+  display: flex;
+  gap: 27px;
+  border-bottom: 1px solid #e3e7ea;
+  margin-bottom: 23px;
+  overflow-x: auto;
+}
+.tabs > button {
+  font-size: 13px;
+  color: #6e767b;
+  padding: 0 0 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.tabs > button > span {
+  font-size: 11px;
+  border-radius: 4px;
+  background: #edf0f2;
+  color: #6f757a;
+  padding: 2px 5px;
+}
+.tabs > button.selected {
+  color: #d17e58;
+  border-bottom-color: #de9870;
+  font-weight: 600;
+}
+.tabs > button.selected > span {
+  background: #f8eadd;
+  color: #8a6d4f;
+}
+.results-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6f757a;
+  margin-bottom: 17px;
+  gap: 12px;
+}
+.results-line > span:last-child {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+.opportunity-grid .opportunity-card h3 {
+  font-size: 17px;
+  min-height: 46px;
+}

@@ -1,0 +1,113 @@
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+.mini-stats > button {
+  border: 1px solid #e4e8eb;
+  background: #fff;
+  border-radius: 11px;
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mini-stats > button.selected {
+  border-color: #e8b898;
+  background: #fffaf5;
+}
+.mini-stats > button > span {
+  font-size: 13px;
+  color: #6b7379;
+  flex: 1;
+}
+.mini-stats strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+.mini-stats svg {
+  color: #717579;
+}
+.table-panel > .section-heading {
+  padding: 21px 23px;
+  margin: 0;
+}
+.table-panel select {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  white-space: nowrap;
+}
+th {
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6e7378;
+  font-weight: 500;
+  padding: 13px 22px;
+  background: #fcfcfd;
+  border-top: 1px solid #eff1f3;
+  border-bottom: 1px solid #eff1f3;
+}
+td {
+  padding: 19px 22px;
+  border-bottom: 1px solid #f0f2f4;
+  color: #70767b;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+.table-op {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 0;
+}
+.table-op strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #57636d;
+  max-width: 270px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.table-op small {
+  display: block;
+  font-size: 10px;
+  color: #71767b;
+  text-transform: capitalize;
+  margin-top: 5px;
+}
+.check-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+.check-progress > div {
+  height: 4px;
+  width: 60px;
+  border-radius: 4px;
+  background: #edf1ed;
+  overflow: hidden;
+}
+.check-progress i {
+  height: 100%;
+  display: block;
+  background: #b6c7a8;
+}
+.table-op ~ .button {
+  font-size: 11px;
+}
