@@ -87,6 +87,7 @@ export function ImportModal({ close, act, existing }) {
         existing
           ? "Source details reviewed and saved. Your eligibility has been re-evaluated."
           : "Opportunity added and evaluated against your profile.",
+        { inlineError: true },
       );
       close();
     } catch (e) {

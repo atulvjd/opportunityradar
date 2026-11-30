@@ -104,7 +104,8 @@ export function App() {
     }, 30000);
     return () => clearInterval(id);
   }, [auth, busy, review, selected]);
-  async function act(action, data, message) {
+  // inlineError: the caller shows the error itself (e.g. next to a form), so skip the toast.
+  async function act(action, data, message, { inlineError = false } = {}) {
     setBusy(action);
     try {
       const value = await command(action, data);
@@ -112,7 +113,7 @@ export function App() {
       if (message) notice(message);
       return value;
     } catch (e) {
-      notice(e.message, true);
+      if (!inlineError) notice(e.message, true);
       throw e;
     } finally {
       setBusy("");
