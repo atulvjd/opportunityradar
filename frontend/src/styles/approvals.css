@@ -88,3 +88,15 @@
 .approval-item-bottom > .button {
   font-size: 12px;
 }
+
+.approval-item {
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+.approval-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #e6d8cd;
+}

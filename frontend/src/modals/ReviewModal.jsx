@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ShieldCheck,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { relative } from "../lib/format";
 import { errorText } from "../lib/api";
+import { prefersReducedMotion, useFlash } from "../lib/motion";
 import { Badge, Status, Empty, Button } from "../components/ui";
 import { Modal } from "../components/Modal";
 
@@ -22,10 +23,26 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
     [confirmed, setConfirmed] = useState(false),
     [evidence, setEvidence] = useState(""),
     [task, setTask] = useState("");
+  // Optimistic checklist: index -> pending value while saving; rolled back on failure.
+  const [ticks, setTicks] = useState({}),
+    [failed, setFailed] = useState(null);
+  const [saved, flashSaved] = useFlash();
+  const approvedHere = useRef(false);
+  const submissionRef = useRef();
   useEffect(() => {
     setDraft(app?.draft.text || "");
     setConfirmed(false);
   }, [approval?.id, app?.draft.text]);
+  // After a confirmed approval, bring the newly revealed next step into view.
+  useEffect(() => {
+    if (approvedHere.current && app?.status === "ready_for_manual_submission") {
+      approvedHere.current = false;
+      submissionRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "nearest",
+      });
+    }
+  }, [app?.status]);
   if (!approval || !app)
     return (
       <Modal title="Packet unavailable" close={close}>
@@ -35,6 +52,9 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
   const current = app.approval_id === approval.id,
     pending = approval.status === "pending" && current,
     edited = draft !== app.draft.text;
+  const checklist = app.checklist.map((item, index) =>
+    index in ticks ? { ...item, done: ticks[index], saving: true } : item,
+  );
   async function perform(name, fn) {
     setTask(name);
     try {
@@ -43,6 +63,22 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
     } finally {
       setTask("");
     }
+  }
+  function tick(index, done) {
+    if (task) return; // one save at a time; the checkboxes are also disabled meanwhile
+    setFailed(null);
+    setTicks({ [index]: done });
+    perform("checklist", async () => {
+      try {
+        await act("application.checklist", { opportunity_id: app.id, index, done });
+      } catch (e) {
+        // Roll back; act() has already shown the server's error message.
+        setFailed(index);
+        throw e;
+      } finally {
+        setTicks({});
+      }
+    });
   }
   async function download() {
     const content = `${o?.title}\n\n${draft}\n\nAPPLICATION CHECKLIST\n${app.checklist.map((x) => `[${x.done ? "x" : " "}] ${x.label}`).join("\n")}\n\nSource: ${o?.url}\nDeadline: ${o?.deadline}\n\nDraft only. Review all statements before use.`;
@@ -80,21 +116,31 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
           <div className="section-heading">
             <h3>One step at a time</h3>
             <span className="muted-note">
-              {app.checklist.filter((c) => c.done).length} of {app.checklist.length} complete
+              {checklist.filter((c) => c.done).length} of {checklist.length} complete
             </span>
           </div>
+          <div className="check-meter" aria-hidden="true">
+            <i
+              style={{ transform: `scaleX(${checklist.filter((c) => c.done).length / checklist.length})` }}
+            />
+          </div>
           <div className="checklist">
-            {app.checklist.map((item, index) => (
-              <label key={item.label} className={item.done ? "done" : ""}>
+            {checklist.map((item, index) => (
+              <label
+                key={item.label}
+                className={
+                  (item.done ? "done" : "") +
+                  (item.saving ? " saving" : "") +
+                  (failed === index ? " failed" : "")
+                }
+                aria-busy={item.saving || undefined}
+                onAnimationEnd={(e) => e.animationName === "shake" && setFailed(null)}
+              >
                 <input
                   type="checkbox"
                   checked={item.done}
                   disabled={!!task || app.status === "closed" || !current}
-                  onChange={(e) =>
-                    perform("checklist", () =>
-                      act("application.checklist", { opportunity_id: app.id, index, done: e.target.checked }),
-                    )
-                  }
+                  onChange={(e) => tick(index, e.target.checked)}
                 />
                 <span>{item.label}</span>
               </label>
@@ -132,6 +178,7 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
                   icon={Save}
                   disabled={!edited || draft.length < 20}
                   busy={task === "edit"}
+                  done={saved && !edited}
                   onClick={() =>
                     perform("edit", async () => {
                       const result = await act(
@@ -139,6 +186,7 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
                         { approval_id: approval.id, decision: "edit", draft_text: draft },
                         "Draft saved. Review the updated packet before approving.",
                       );
+                      flashSaved();
                       setReview(result.id);
                     })
                   }
@@ -232,7 +280,7 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
           )}
         </section>
         {pending && (
-          <label className="review-confirm">
+          <label className={"review-confirm" + (confirmed ? " checked" : "")}>
             <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
             <span>
               I’ve checked the facts, replaced placeholders, and reviewed the requirements and personal
@@ -241,7 +289,7 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
           </label>
         )}
         {app.status === "ready_for_manual_submission" && current && (
-          <section className="submission-box">
+          <section className="submission-box" ref={submissionRef}>
             <h3>Your packet is ready. The next step is yours.</h3>
             <p>Open the organiser’s portal, complete the application, then record your confirmation here.</p>
             <a className="button" href={o?.url} target="_blank" rel="noopener noreferrer">
@@ -295,6 +343,7 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
             <Button
               className="danger-button"
               disabled={!!task}
+              busy={task === "reject"}
               onClick={() =>
                 perform("reject", async () => {
                   await act(
@@ -315,11 +364,17 @@ export function ReviewModal({ approval, state, find, close, act, busy, notice, s
               disabled={!confirmed || edited || !!task}
               onClick={() =>
                 perform("approve", async () => {
-                  await act(
-                    "approval.decide",
-                    { approval_id: approval.id, decision: "approve", confirmed_review: true },
-                    "Packet approved for manual use. Nothing has been submitted.",
-                  );
+                  approvedHere.current = true;
+                  try {
+                    await act(
+                      "approval.decide",
+                      { approval_id: approval.id, decision: "approve", confirmed_review: true },
+                      "Packet approved for manual use. Nothing has been submitted.",
+                    );
+                  } catch (e) {
+                    approvedHere.current = false;
+                    throw e;
+                  }
                 })
               }
             >

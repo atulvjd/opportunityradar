@@ -173,11 +173,21 @@
     align-items: flex-start;
     flex-direction: column;
   }
-  .modal-footer > .footer-actions {
+  /* Footer actions take a full row of equal, readable buttons; Close sits below. */
+  .modal-footer {
     flex-wrap: wrap;
   }
-  .modal-footer > .footer-actions .button {
-    font-size: 9px;
+  .modal-footer > .footer-actions {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  .modal-footer > .footer-actions .button,
+  .modal-footer > .button {
+    flex: 1 1 0;
+    font-size: 13px;
+    min-height: 40px;
+    padding: 9px 10px;
+    white-space: normal;
   }
   .filter-panel .search-input {
     min-width: 0;

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ShieldCheck, ArrowRight, Clock3, FileText } from "lucide-react";
 import { relative } from "../lib/format";
 import { Badge, Status, Empty, Button, Heading } from "../components/ui";
+import { Tabs } from "../components/Tabs";
+import { stagger } from "../lib/motion";
 
 export function Approvals({ state, pending, find, setReview }) {
   const [history, setHistory] = useState(false);
@@ -26,19 +28,20 @@ export function Approvals({ state, pending, find, setReview }) {
         </div>
         <Badge tone="green">Human in the loop</Badge>
       </div>
-      <div className="tabs">
-        <button className={!history ? "selected" : ""} onClick={() => setHistory(false)}>
-          Needs your review <span>{pending.length}</span>
-        </button>
-        <button className={history ? "selected" : ""} onClick={() => setHistory(true)}>
-          Past decisions <span>{state.approvals.length - pending.length}</span>
-        </button>
-      </div>
-      <div className="approval-list">
-        {shown.map((a) => {
+      <Tabs
+        value={history}
+        onChange={setHistory}
+        items={[
+          [false, "Needs your review", pending.length],
+          [true, "Past decisions", state.approvals.length - pending.length],
+        ]}
+      />
+      <div className="approval-list" key={String(history)}>
+        {shown.map((a, i) => {
           const o = find(a.opportunity_id);
+          const m = stagger(i);
           return (
-            <article className="panel approval-item" key={a.id}>
+            <article className={"panel approval-item " + m.className} style={m.style} key={a.id}>
               <div className="approval-item-top">
                 <span className="file-icon">
                   <FileText size={22} />
@@ -58,7 +61,7 @@ export function Approvals({ state, pending, find, setReview }) {
                   {relative(a.created_at)}
                 </span>
                 <Button className={a.status === "pending" ? "primary" : ""} onClick={() => setReview(a.id)}>
-                  View packet <ArrowRight size={15} />
+                  View packet <ArrowRight size={15} className="nudge" />
                 </Button>
               </div>
             </article>
